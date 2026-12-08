@@ -100,11 +100,17 @@ def es_conj(t, title, database):
                     forms[new_slot] = new_slot_forms
 
 
+    if "<" in t.get(1, ""):
+        verb = t[1].split("<")[0].split(" ")[-1].strip()
+    else:
+        verb = title.split(" ")[0]
+
     # Generating missing forms from reflexive verbs
-    if title.endswith("rse"):
+    if verb.endswith("rse") and " " not in title:
         #print("ADDING EXTRA FORMS")
+        print([f for f in forms["gerund_3s"]], file=sys.stderr)
         forms["gerund_variant"] = [make_variant(f, "3s") for f in forms["gerund_3s"]]
-        forms["infinitive_variant"] = [title.removesuffix("se")]
+        forms["infinitive_variant"] = [verb.removesuffix("se")]
 
         for slot in ["1p", "2p", "2s", "2sv", "3p", "3s"]:
             if f"imp_{slot}" not in forms:
