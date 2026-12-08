@@ -310,6 +310,7 @@ def main():
         cache = Cache(args.db)
         for page, template, param_str, data_str in iter_items:
             if data_str == "ERROR":
+                print("error", page, template, param_str)
                 continue
             if args.progress:
                 print("updating", page, template, param_str)
