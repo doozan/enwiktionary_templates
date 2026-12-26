@@ -431,6 +431,7 @@ class Template():
             return ""
 
         data = re.sub("""<span class="error">.*?</span>""", "", data)
+        data = re.sub("""<ref.*?>.*?</ref>""", "", data)
 
         return re.sub("<.*?>", "", data)
 
