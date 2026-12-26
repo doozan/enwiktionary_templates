@@ -1,6 +1,15 @@
+import json
 import re
+from unittest.mock import patch
+
 import enwiktionary_templates
 import mwparserfromhell
+from enwiktionary_templates.cache import Cache, scrape_templates
+from enwiktionary_templates.es.es_conj_cached import (
+    es_conj as cached_es_conj,
+    es_verb as cached_es_verb,
+    normalize_es_conj_cache_key,
+)
 
 expand_template = enwiktionary_templates.expand_template
 expand_templates = enwiktionary_templates.expand_templates
@@ -12,6 +21,207 @@ def _expand(text, pagename="test"):
     wikt = mwparserfromhell.parse(text)
     expand_templates(wikt, pagename, cache=cachedb)
     return str(wikt)
+
+
+@patch("enwiktionary_templates.es.es_conj_cached.Cache")
+def test_es_conj_phrase_suffix_uses_verb_cache_key(cache_class):
+    cache_class.return_value.get.return_value = json.dumps({
+        "pres_1s": [{"form": "aparezco"}],
+    })
+
+    title = "aparecer ni en los centros espiritistas"
+    result = cached_es_conj({1: "aparecer<>"}, title, None)
+
+    cache_class.return_value.get.assert_called_once_with(
+        "es-conj", {1: "<>"}, "aparecer"
+    )
+    assert "pres_1s=aparezco ni en los centros espiritistas" in result
+
+
+def test_scrape_es_conj_queues_only_phrase_verb():
+    title = "aparecer ni en los centros espiritistas"
+    assert scrape_templates(("{{es-conj|aparecer<>}}", title)) == [
+        ("aparecer", "es-conj", "<>")
+    ]
+    assert scrape_templates(("{{es-conj|vale<>}}", "vale")) == [
+        ("vale", "es-conj", "<>")
+    ]
+
+
+def test_es_conj_cache_param_keeps_only_conjugation_pattern(tmp_path):
+    params = {1: "hablar<ie-i>"}
+    normalized_page, normalized_params = normalize_es_conj_cache_key(
+        "hablar", params
+    )
+
+    assert (normalized_page, normalized_params) == ("hablar", {1: "<ie-i>"})
+    assert params[1] == "hablar<ie-i>"
+    assert scrape_templates(("{{es-conj|hablar<ie-i>}}", "hablar")) == [
+        ("hablar", "es-conj", "<ie-i>")
+    ]
+
+    cache = Cache(tmp_path / "cache.db")
+    cache.queue("hablar", "es-conj", "<ie-i>")
+    cache.update("hablar", "es-conj", "<ie-i>", '{"forms": {}}')
+    assert cache.get("es-conj", normalized_params, normalized_page) == '{"forms": {}}'
+
+
+@patch("enwiktionary_templates.es.es_conj_cached.Cache")
+def test_es_conj_uses_parameter_verb_as_cache_page(cache_class):
+    cache_class.return_value.get.return_value = ""
+    title = "aclocar"
+    params = {1: "aclocarse<ue>"}
+
+    cached_es_conj(params, title, None)
+
+    cache_class.return_value.get.assert_called_once_with(
+        "es-conj", {1: "<ue>"}, "aclocarse"
+    )
+    assert scrape_templates(("{{es-conj|aclocarse<ue>}}", title)) == [
+        ("aclocarse", "es-conj", "<ue>")
+    ]
+
+
+@patch("enwiktionary_templates.es.es_conj_cached.Cache")
+def test_es_conj_plain_reflexive_param_becomes_cache_page(cache_class):
+    cache_class.return_value.get.return_value = ""
+    params = {1: "apozarse"}
+
+    cached_es_conj(params, "apozar", None)
+
+    cache_class.return_value.get.assert_called_once_with("es-conj", {}, "apozarse")
+    assert scrape_templates(("{{es-verb|apozarse}}", "apozar")) == [
+        ("apozarse", "es-conj", "")
+    ]
+
+
+@patch("enwiktionary_templates.es.es_conj_cached.Cache")
+def test_es_verb_includes_uncliticized_reflexive_variants(cache_class):
+    cache_class.return_value.get.return_value = json.dumps({
+        "gerund_3s": [{"form": "ababillándose"}],
+        "imp_2p": [{"form": "ababillaos"}],
+        "imp_2sv": [{"form": "ababillate"}],
+    })
+
+    result = cached_es_verb({1: "ababillarse"}, "ababillarse", None)
+
+    assert "gerund=ababillando" in result
+    assert "imp_2p=ababillad" in result
+    assert "imp_2sv=ababillá" in result
+
+
+def test_es_conj_cache_key_extracts_linked_verb():
+    cases = [
+        (
+            "{{es-verb|no [[decir]]<> [[ni]] [[pío]]}}",
+            "no decir ni pío",
+            ("decir", "es-conj", "<>"),
+        ),
+        (
+            "{{es-conj|no [[mover]]<ue> un [[dedo]]}}",
+            "no mover un dedo",
+            ("mover", "es-conj", "<ue>"),
+        ),
+        (
+            "{{es-conj|no [[decir]]<> [[ni]] [[ahí]] [[te]] [[pudrir|pudras]]}}",
+            "no decir ni ahí te pudras",
+            ("decir", "es-conj", "<>"),
+        ),
+    ]
+
+    for template_text, title, expected in cases:
+        assert scrape_templates((template_text, title)) == [expected]
+
+
+@patch("enwiktionary_templates.es.es_conj_cached.Cache")
+def test_es_conj_lookup_extracts_linked_verb(cache_class):
+    cache_class.return_value.get.return_value = ""
+    params = {1: "no [[decir]]<> [[ni]] [[pío]]"}
+
+    cached_es_conj(params, "no decir ni pío", None)
+
+    cache_class.return_value.get.assert_called_once_with(
+        "es-conj", {1: "<>"}, "decir"
+    )
+
+
+@patch("enwiktionary_templates.es.es_conj_cached.Cache")
+def test_es_conj_normalizes_param_before_cache_lookup(cache_class):
+    cache_class.return_value.get.return_value = ""
+    cached_es_conj({1: "hablar<ie-i>"}, "hablar", None)
+
+    cache_class.return_value.get.assert_called_once_with(
+        "es-conj", {1: "<ie-i>"}, "hablar"
+    )
+
+
+@patch("enwiktionary_templates.es.es_conj_cached.Cache")
+def test_es_conj_multiple_marked_verbs_in_param_bypass_cache_normalization(cache_class):
+    cache_class.return_value.get.return_value = json.dumps({
+        "pres_1s": [{"form": "disparo"}],
+    })
+    title = "disparar primero y preguntar después"
+    params = {1: "disparar<> primero y preguntar<> después"}
+
+    cached_es_conj(params, title, None)
+
+    cache_class.return_value.get.assert_called_once_with("es-conj", params, title)
+    assert scrape_templates((
+        "{{es-conj|disparar<> primero y preguntar<> después}}",
+        title,
+    )) == [
+        (title, "es-conj", params[1])
+    ]
+
+
+@patch("enwiktionary_templates.es.es_conj_cached.Cache")
+def test_es_conj_phrase_with_preceding_words_handles_clitics(cache_class):
+    cache_class.return_value.get.return_value = json.dumps({
+        "pres_1s": [{"form": "doy"}],
+        "infinitive_comb_me": [{"form": "darme"}],
+    })
+    title = "no dar un palo al agua"
+    params = {1: "no dar<> [[un]] [[palo]] [[al]] [[agua]]"}
+
+    result = cached_es_conj(params, title, None)
+
+    cache_class.return_value.get.assert_called_once_with(
+        "es-conj", {1: "<>"}, "dar"
+    )
+    assert "pres_1s=no doy un palo al agua" in result
+    assert "infinitive_comb_me_lo=no dármelo un palo al agua" in result
+
+
+@patch("enwiktionary_templates.es.es_conj_cached.Cache")
+def test_es_conj_does_not_duplicate_phrase_when_normalization_is_skipped(cache_class):
+    cache_class.return_value.get.side_effect = [
+        json.dumps({"impf_1s": [{"form": "acertaba con"}]}),
+        json.dumps({"pp_ms": [{"form": "caído chuzos de punta"}]}),
+    ]
+    cases = [
+        (
+            "acertar con",
+            {1: "acertar<> con", "variant": "v"},
+            "impf_1s=acertaba con",
+        ),
+        (
+            "caer chuzos de punta",
+            {1: "caer<> chuzos de punta", "variant": "v"},
+            "pp_ms=caído chuzos de punta",
+        ),
+    ]
+
+    for title, params, expected in cases:
+        result = cached_es_conj(params, title, None)
+        assert expected in result
+
+    assert cache_class.return_value.get.call_args_list[0].args == (
+        "es-conj", cases[0][1], cases[0][0]
+    )
+    assert cache_class.return_value.get.call_args_list[1].args == (
+        "es-conj", cases[1][1], cases[1][0]
+    )
+
 
 def test_es_compound_of():
     #assert _expand("{{es-compound of|adelgaz|ar|adelgazar|las|mood=inf}}") == 'compound form of "adelgazar"+"las"'

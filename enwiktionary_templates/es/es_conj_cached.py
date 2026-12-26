@@ -23,6 +23,56 @@ import enwiktionary_templates.module.es_common as com
 
 #from .es_conj import es_conj as old_es_conj
 
+def _get_es_conj_marked_verbs(title):
+    return list(re.finditer(r"(?P<verb>\w+)<[^>]*>", remove_links(title)))
+
+
+def normalize_es_conj_cache_key(page, params):
+    marked_verbs = _get_es_conj_marked_verbs(params.get(1, ""))
+    if len(marked_verbs) > 1:
+        return page, params
+
+    norm_params = params.copy()
+    for key in ["attn", "head"]:
+        norm_params.pop(key, None)
+
+    if norm_params.keys() - {1}:
+        return page, params
+
+    if marked_verbs:
+        norm_page = marked_verbs[0].group("verb")
+        pattern = re.search(r"<[^>]*>", norm_params[1])
+        norm_params[1] = pattern.group(0) if pattern else ""
+    elif 1 in norm_params:
+        param_verb = remove_links(norm_params[1]).strip()
+        if re.fullmatch(r"\w+(?:ar|er|ir)(?:se)?", param_verb):
+            norm_page = param_verb
+            del norm_params[1]
+        else:
+            pattern = re.search(r"<[^>]*>", norm_params[1])
+            if not pattern:
+                return page, params
+            norm_page = page.split(" ", 1)[0]
+            norm_params[1] = pattern.group(0)
+    else:
+        norm_page = page.split(" ", 1)[0]
+
+    if norm_page == "no":
+        print("bad", page, params, file=sys.stderr)
+
+    return norm_page, norm_params
+
+
+Cache.register_cache_key_normalizer("es-conj", normalize_es_conj_cache_key)
+
+
+def get_es_conj_phrase_parts(title, verb):
+    match = re.search(rf"(?<!\w){re.escape(verb)}(?!\w)", title)
+    if not match:
+        return "", ""
+    return title[:match.start()], title[match.end():]
+
+
 def remove_links(text):
     return re.sub(r"\[\[([^|\[]+[|])?([^|\[]+)]]", r"\2", text)
 
@@ -30,7 +80,7 @@ def es_verb(t, title, database):
     # es-verb is aliased to this function, which is fine except
     # for a handful of pages (fazer) that still use the old-style
     # es-verb parameters.
-    if any(p in t for p in ["pres","pret", "attn", "head"]):
+    if any(p in t for p in ["pres","pret", "attn"]):
         return ""
 
     data = es_conj(t, title, database)
@@ -47,7 +97,23 @@ def es_verb(t, title, database):
 def es_conj(t, title, database):
     cache = Cache(database)
 
-    data = cache.get("es-conj", t, title)
+    param_marked_verbs = _get_es_conj_marked_verbs(t.get(1, ""))
+    has_multiple_marked_verbs = len(param_marked_verbs) > 1
+    cache_verb, cache_params = normalize_es_conj_cache_key(title, t)
+    normalize_cache_key = cache_verb != title or cache_params != t
+    if not normalize_cache_key:
+        verb = param_marked_verbs[0].group("verb") if param_marked_verbs else cache_verb
+        phrase_prefix = ""
+        phrase_suffix = ""
+    elif has_multiple_marked_verbs:
+        verb = param_marked_verbs[0].group("verb") if param_marked_verbs else cache_verb
+        phrase_prefix = ""
+        phrase_suffix = ""
+    else:
+        verb = param_marked_verbs[0].group("verb") if param_marked_verbs else cache_verb
+        phrase_prefix, phrase_suffix = get_es_conj_phrase_parts(title, verb)
+
+    data = cache.get("es-conj", cache_params, cache_verb)
     if not data:
         return ""
 
@@ -99,16 +165,13 @@ def es_conj(t, title, database):
                 if any(f is not None for f in new_slot_forms):
                     forms[new_slot] = new_slot_forms
 
-
-    if "<" in t.get(1, ""):
-        verb = t[1].split("<")[0].split(" ")[-1].strip()
-    else:
-        verb = title.split(" ")[0]
-
     # Generating missing forms from reflexive verbs
-    if verb.endswith("rse") and " " not in title:
+    if (
+        verb.endswith("rse")
+        and " " not in title
+        and not has_multiple_marked_verbs
+    ):
         #print("ADDING EXTRA FORMS")
-        print([f for f in forms["gerund_3s"]], file=sys.stderr)
         forms["gerund_variant"] = [make_variant(f, "3s") for f in forms["gerund_3s"]]
         forms["infinitive_variant"] = [verb.removesuffix("se")]
 
@@ -118,6 +181,12 @@ def es_conj(t, title, database):
             variant_data = [make_variant(f, slot) for f in forms[f"imp_{slot}"]]
             variant_slot = f"imp_{slot}_variant"
             forms[variant_slot] = variant_data
+
+    if phrase_prefix or phrase_suffix:
+        forms = {
+            slot: [f"{phrase_prefix}{form}{phrase_suffix}" for form in slot_forms]
+            for slot, slot_forms in forms.items()
+        }
 
     # check for v.strip() == v to fix bad some bad conjugations in "salir de Guatemala y meterse en Guatepeor" ['gerund_1p', ' de Guatemala y metiéndonos en Guatepeor']
     # as of 1/21/2025 only appears to affect the single page
@@ -193,6 +262,8 @@ def add_clitic(base, clitic, text):
 
 
     base_words = base.split(" ")
+    if verb_pos >= len(base_words):
+        verb_pos = 0
     verb = base_words[verb_pos]
 
     syllables = com.syllabify(verb)

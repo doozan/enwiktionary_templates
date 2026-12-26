@@ -24,7 +24,10 @@ def get_default_cachedb():
     dbpath.mkdir(parents=True, exist_ok=True)
     return os.path.join(dbpath, "cache.db")
 
+
 class Cache():
+
+    CACHE_KEY_NORMALIZERS = {}
 
     TEMPLATES = {
         # TODO: force refresh whenever certain pages have been modified
@@ -62,6 +65,9 @@ class Cache():
         if not existing:
             self.dbcon.execute('''CREATE TABLE templates (page text, template text, params text, data text, date_retrieved integer(4), UNIQUE(page,template,params))''')
 
+    @classmethod
+    def register_cache_key_normalizer(cls, template_name, normalizer):
+        cls.CACHE_KEY_NORMALIZERS[template_name] = normalizer
 
     def queue(self, page, template_name, param_str):
         if not template_name in self.TEMPLATES:
@@ -224,9 +230,15 @@ def scrape_templates(args):
         # don't cache templates that return -1 from cleanup_params
         if clean_params == -1:
             continue
+        normalize_cache_key = Cache.CACHE_KEY_NORMALIZERS.get(template_name)
+        cache_page, clean_params = (
+            normalize_cache_key(page, clean_params)
+            if normalize_cache_key
+            else (page, clean_params)
+        )
 
         param_str = params_to_str(clean_params, sort_params=True)
-        res.append((page, template_name, param_str))
+        res.append((cache_page, template_name, param_str))
 
     return res
 
@@ -266,6 +278,10 @@ def cleanup_wiki_data(template_name, data_str):
 
 
 def main():
+    from enwiktionary_templates.cache import Cache as package_cache
+
+    Cache.CACHE_KEY_NORMALIZERS.update(package_cache.CACHE_KEY_NORMALIZERS)
+
     parser = argparse.ArgumentParser(description="Cache all templates calls")
     parser.add_argument("--db", help="Local database cache", default=None)
     parser.add_argument("--wxt", help="Local database cache")
@@ -310,7 +326,7 @@ def main():
         cache = Cache(args.db)
         for page, template, param_str, data_str in iter_items:
             if data_str == "ERROR":
-                print("error", page, template, param_str)
+                print("error", [page, template, param_str])
                 continue
             if args.progress:
                 print("updating", page, template, param_str)
