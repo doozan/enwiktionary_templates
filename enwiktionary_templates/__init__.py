@@ -782,8 +782,8 @@ class Template():
                 text = t[p]
                 if text:
                     display = t[p]
-                if p == 2:
-                    text, _ = text.split("#", 1)
+                if p == 2 and not display.startswith("#"):
+                    display, _, _ = display.partition("#")
 
         #for p in ["gloss", "t", 4]: # mbcompat, ignore t
         for p in ["gloss", 4]:

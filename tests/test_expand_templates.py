@@ -362,3 +362,9 @@ def test_p1_with_override():
 
 def test_cached_obj():
     assert _expand("{{+obj|es|:a<to>}}", "acudir") == '[+[[a#Spanish|a]] (to)]'
+
+def test_l():
+    assert _expand("{{l|en|test#Anchor}}") == "test"
+    assert _expand("{{l|en|test}}") == "test"
+
+
