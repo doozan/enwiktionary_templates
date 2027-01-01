@@ -1484,15 +1484,17 @@ ALL_LANG_IDS = {
     "crn": "Cora",
     "cro": "Crow",
     "crp-bip": "Basque-Icelandic Pidgin",
-    "crp-cpr": "Chinese Pidgin Russian",
     "crp-gep": "West Greenlandic Pidgin",
+    "crp-hpr": "Harbin Pidgin Russian",
     "crp-kia": "Kiautschou German Pidgin",
+    "crp-kpr": "Kyakhta Pidgin Russian",
     "crp-mar": "Maroon Spirit Language",
     "crp-mpp": "Macau Pidgin Portuguese",
     "crp-rsn": "Russenorsk",
     "crp-slb": "Solombala English",
     "crp-spp": "Samoan Plantation Pidgin",
     "crp-tpr": "Taimyr Pidgin Russian",
+    "crp-upr": "Ussuri Pidgin Russian",
     "crq": "Iyo'wujwa Chorote",
     "crr": "Carolina Algonquian",
     "crs": "Seychellois Creole",
@@ -6195,7 +6197,7 @@ ALL_LANG_IDS = {
     "shx": "She",
     "shy": "Tachawit",
     "shz": "Syenara",
-    "si": "Sinhalese",
+    "si": "Sinhala",
     "sia": "Akkala Sami",
     "sib": "Sebop",
     "sid": "Sidamo",
@@ -9561,7 +9563,6 @@ ALL_LANGS = {
     "Chinbon Chin": "cnb",
     "Chinese": "zh",
     "Chinese Pidgin English": "cpi",
-    "Chinese Pidgin Russian": "crp-cpr",
     "Chinese Sign Language": "csl",
     "Chinook": "chh",
     "Chinook Jargon": "chn",
@@ -10583,6 +10584,7 @@ ALL_LANGS = {
     "Harappan": "xiv",
     "Harari": "har",
     "Haraza": "nub-har",
+    "Harbin Pidgin Russian": "crp-hpr",
     "Harijan Kinnauri": "kjo",
     "Haroi": "hro",
     "Harsusi": "hss",
@@ -11800,6 +11802,7 @@ ALL_LANGS = {
     "Kyak": "bka",
     "Kyaka": "kyc",
     "Kyakala": "tuw-kkl",
+    "Kyakhta Pidgin Russian": "crp-kpr",
     "Kyan-Karyaw Naga": "nqq",
     "Kyenele": "kql",
     "Kyenga": "tye",
@@ -14875,7 +14878,7 @@ ALL_LANGS = {
     "Singa": "sgm",
     "Singapore Sign Language": "sls",
     "Singpho": "sgp",
-    "Sinhalese": "si",
+    "Sinhala": "si",
     "Sinicahua Mixtec": "xti",
     "Sininkere": "skq",
     "Sinte Romani": "rmo",
@@ -15830,6 +15833,7 @@ ALL_LANGS = {
     "Ushojo": "ush",
     "Usila Chinantec": "cuc",
     "Uspanteco": "usp",
+    "Ussuri Pidgin Russian": "crp-upr",
     "Usui": "usi",
     "Utarmbung": "omo",
     "Ute": "ute",
@@ -16600,6 +16604,9 @@ ALT_LANGS = {
     "Adyukru": [
         "Adioukrou"
     ],
+    "Af-Ashraaf": [
+        "Ashraaf"
+    ],
     "Afghani": [
         "Pashto"
     ],
@@ -16763,6 +16770,9 @@ ALT_LANGS = {
     "Aleutian": [
         "Aleut"
     ],
+    "Alngula": [
+        "Alungul"
+    ],
     "Alor": [
         "Alorese"
     ],
@@ -16872,6 +16882,12 @@ ALT_LANGS = {
     ],
     "Anggor": [
         "Angor"
+    ],
+    "Anggul": [
+        "Angkula"
+    ],
+    "Anggula": [
+        "Angkula"
     ],
     "Anglo-Saxon": [
         "Old English"
@@ -17023,6 +17039,9 @@ ALT_LANGS = {
     "Asho": [
         "Asho Chin"
     ],
+    "Ashraf": [
+        "Ashraaf"
+    ],
     "Ashreti": [
         "Palula"
     ],
@@ -17040,6 +17059,12 @@ ALT_LANGS = {
     ],
     "Ata": [
         "Pele-Ata"
+    ],
+    "Atanke": [
+        "Atanques"
+    ],
+    "Atanque": [
+        "Atanques"
     ],
     "Atjehnese": [
         "Acehnese"
@@ -18011,6 +18036,15 @@ ALT_LANGS = {
     "Cambodian": [
         "Khmer"
     ],
+    "Campa": [
+        "Proto-Kampa"
+    ],
+    "Campan": [
+        "Proto-Kampa"
+    ],
+    "Cancuamo": [
+        "Atanques"
+    ],
     "Cao Bang": [
         "Tày"
     ],
@@ -18073,6 +18107,9 @@ ALT_LANGS = {
     ],
     "Castilian": [
         "Spanish"
+    ],
+    "Catio Chibcha": [
+        "Catío Chibcha"
     ],
     "Catuquinarú": [
         "Catuquinaru"
@@ -18290,8 +18327,14 @@ ALT_LANGS = {
     "Chimbu": [
         "Kuman"
     ],
+    "Chimini": [
+        "Chimwiini"
+    ],
     "Chimwera": [
         "Mwera"
+    ],
+    "Chimwini": [
+        "Chimwiini"
     ],
     "Chinbon": [
         "Chinbon Chin"
@@ -18799,6 +18842,9 @@ ALT_LANGS = {
     "Dukhni": [
         "Deccani"
     ],
+    "Dulua": [
+        "Tulua"
+    ],
     "Dunan": [
         "Yonaguni"
     ],
@@ -18897,6 +18943,12 @@ ALT_LANGS = {
     ],
     "El Alto Zapoteco": [
         "El Alto Zapotec"
+    ],
+    "El-Fogaha": [
+        "Fogaha"
+    ],
+    "El-Foqaha": [
+        "Fogaha"
     ],
     "Elopi": [
         "Edopi"
@@ -19014,6 +19066,9 @@ ALT_LANGS = {
     "Finisterre Yau": [
         "Yau (Finisterre)"
     ],
+    "Foqaha": [
+        "Fogaha"
+    ],
     "Foraba": [
         "Folopa"
     ],
@@ -19031,6 +19086,9 @@ ALT_LANGS = {
     ],
     "Fulani": [
         "Fula"
+    ],
+    "Fuqaha": [
+        "Fogaha"
     ],
     "Futuna": [
         "East Futuna"
@@ -19289,6 +19347,12 @@ ALT_LANGS = {
     "Gokwom": [
         "Komo"
     ],
+    "Gooar": [
+        "Guwar"
+    ],
+    "Goowar": [
+        "Guwar"
+    ],
     "Gorani": [
         "Gurani"
     ],
@@ -19303,6 +19367,12 @@ ALT_LANGS = {
     ],
     "Gouke": [
         "Gokhy"
+    ],
+    "Gowar": [
+        "Guwar"
+    ],
+    "Gowr-burra": [
+        "Guwar"
     ],
     "Goyataca": [
         "Waitaká"
@@ -19373,6 +19443,9 @@ ALT_LANGS = {
     "Guapore": [
         "Chapacura"
     ],
+    "Guar": [
+        "Guwar"
+    ],
     "Guarao": [
         "Warao"
     ],
@@ -19416,8 +19489,14 @@ ALT_LANGS = {
     "Guenoa": [
         "Güenoa"
     ],
+    "Guetar": [
+        "Huetar"
+    ],
     "Gugubera": [
         "Koko-Bera"
+    ],
+    "Guiano": [
+        "Guinau"
     ],
     "Guiatacá": [
         "Waitaká"
@@ -19430,6 +19509,9 @@ ALT_LANGS = {
     ],
     "Guimara": [
         "Wayumara"
+    ],
+    "Guinao": [
+        "Guinau"
     ],
     "Guipunave": [
         "Puinave"
@@ -19475,6 +19557,9 @@ ALT_LANGS = {
     ],
     "Gàidhlig": [
         "Scottish Gaelic"
+    ],
+    "Güetar": [
+        "Huetar"
     ],
     "Güipunave": [
         "Puinave"
@@ -19851,6 +19936,9 @@ ALT_LANGS = {
     "Imperial Old Tibetan": [
         "Old Tibetan"
     ],
+    "Inao": [
+        "Guinau"
+    ],
     "Indus Valley Language": [
         "Harappan"
     ],
@@ -19952,6 +20040,9 @@ ALT_LANGS = {
     ],
     "Jalonke": [
         "Yalunka"
+    ],
+    "Jamaican Maroon Spirit Possession Language": [
+        "Maroon Spirit Language"
     ],
     "Jamsai": [
         "Jamsay"
@@ -20274,6 +20365,9 @@ ALT_LANGS = {
     "Kamkam": [
         "Mbongno"
     ],
+    "Kampan": [
+        "Proto-Kampa"
+    ],
     "Kamrau": [
         "Kamberau"
     ],
@@ -20330,6 +20424,15 @@ ALT_LANGS = {
     ],
     "Kankana-ey": [
         "Kankanaey"
+    ],
+    "Kankuamo": [
+        "Atanques"
+    ],
+    "Kankuí": [
+        "Atanques"
+    ],
+    "Kankwe": [
+        "Atanques"
     ],
     "Kanowit-Tanjong Melanau": [
         "Kanowit"
@@ -21750,6 +21853,9 @@ ALT_LANGS = {
     "Mbayá-Guaycuru": [
         "Kadiwéu"
     ],
+    "Mbeiwum": [
+        "Mbiywom"
+    ],
     "Mbisu": [
         "Bisu"
     ],
@@ -22013,6 +22119,9 @@ ALT_LANGS = {
     "Misketto": [
         "Basketo"
     ],
+    "Mittelfränkisch": [
+        "Central Franconian"
+    ],
     "Miyak": [
         "Kyenele"
     ],
@@ -22206,6 +22315,12 @@ ALT_LANGS = {
     "Mwela": [
         "Mwera"
     ],
+    "Mwiini": [
+        "Chimwiini"
+    ],
+    "Mwini": [
+        "Chimwiini"
+    ],
     "Myanmar": [
         "Burmese"
     ],
@@ -22266,6 +22381,9 @@ ALT_LANGS = {
     "Narake": [
         "Kandawo"
     ],
+    "Nasa Yuwe": [
+        "Páez"
+    ],
     "Naukan": [
         "Naukanski"
     ],
@@ -22286,6 +22404,12 @@ ALT_LANGS = {
     ],
     "Nawat": [
         "Pipil"
+    ],
+    "Nawo": [
+        "Nauo"
+    ],
+    "Nawu": [
+        "Nauo"
     ],
     "Ndenggan": [
         "Burmbar"
@@ -22370,14 +22494,23 @@ ALT_LANGS = {
         "Ngen of Djonkro",
         "Shark Bay"
     ],
+    "Nggoth": [
+        "Ngkoth"
+    ],
     "Ngkontar Baedi": [
         "Bädi Kanum"
     ],
     "Ngkontar Ngkolmpu": [
         "Ngkâlmpw Kanum"
     ],
+    "Ngkot": [
+        "Ngkoth"
+    ],
     "Ngul": [
         "Ngwi"
+    ],
+    "Nhawu": [
+        "Nauo"
     ],
     "Nhengatu": [
         "Nheengatu"
@@ -22573,6 +22706,9 @@ ALT_LANGS = {
     "Nuosu Yi": [
         "Nuosu"
     ],
+    "Nutabane": [
+        "Nutabe"
+    ],
     "Nuxálk": [
         "Nuxalk"
     ],
@@ -22637,8 +22773,23 @@ ALT_LANGS = {
     "Ocuiltec": [
         "Tlahuica"
     ],
+    "Odaawaa": [
+        "Ottawa"
+    ],
+    "Odawa": [
+        "Ottawa"
+    ],
     "Ododop": [
         "Korop"
+    ],
+    "Ogh-Alungul": [
+        "Alungul"
+    ],
+    "Ogh-Anggul": [
+        "Angkula"
+    ],
+    "Ogh-Anggula": [
+        "Angkula"
     ],
     "Oirat": [
         "Kalmyk"
@@ -22663,6 +22814,9 @@ ALT_LANGS = {
     ],
     "Old Bactrian": [
         "Avestan"
+    ],
+    "Old Catio": [
+        "Catío Chibcha"
     ],
     "Old Church Slavic": [
         "Old Church Slavonic"
@@ -23255,6 +23409,9 @@ ALT_LANGS = {
     "Proto-Arawa": [
         "Proto-Arawan"
     ],
+    "Proto-Arawakan": [
+        "Proto-Arawak"
+    ],
     "Proto-Avar-Andi": [
         "Proto-Avaro-Andian"
     ],
@@ -23326,6 +23483,12 @@ ALT_LANGS = {
     ],
     "Proto-Maiduan": [
         "Proto-Maidun"
+    ],
+    "Proto-Maipuran": [
+        "Proto-Arawak"
+    ],
+    "Proto-Maipurean": [
+        "Proto-Arawak"
     ],
     "Proto-Maji": [
         "Proto-Dizoid"
@@ -23543,6 +23706,9 @@ ALT_LANGS = {
     "Quiché": [
         "K'iche'"
     ],
+    "Quinhau": [
+        "Guinau"
+    ],
     "Quipea": [
         "Kariri"
     ],
@@ -23624,6 +23790,9 @@ ALT_LANGS = {
     ],
     "Roumanian": [
         "Romanian"
+    ],
+    "Rtau": [
+        "Stau"
     ],
     "Ruan-ruan": [
         "Rouran"
@@ -24150,10 +24319,10 @@ ALT_LANGS = {
         "Sinacantán"
     ],
     "Singhalese": [
-        "Sinhalese"
+        "Sinhala"
     ],
-    "Sinhala": [
-        "Sinhalese"
+    "Sinhalese": [
+        "Sinhala"
     ],
     "Sinsauru": [
         "Kou"
@@ -24208,6 +24377,12 @@ ALT_LANGS = {
     ],
     "Sogh": [
         "Sougb"
+    ],
+    "Solombala English-Russian Pidgin": [
+        "Solombala English"
+    ],
+    "Solombala-English": [
+        "Solombala English"
     ],
     "Solomons Pidgin": [
         "Pijin"
@@ -24828,6 +25003,9 @@ ALT_LANGS = {
     "Tongva": [
         "Gabrielino-Fernandeño"
     ],
+    "Toolooa": [
+        "Tulua"
+    ],
     "Tornedalen Finnish": [
         "Meänkieli"
     ],
@@ -25032,6 +25210,9 @@ ALT_LANGS = {
     ],
     "Uw": [
         "Kunjen"
+    ],
+    "Uwinjmil": [
+        "Uwinymil"
     ],
     "Uygur": [
         "Uyghur"
@@ -25354,6 +25535,12 @@ ALT_LANGS = {
     ],
     "Wuding-Luquan Yi": [
         "Nasu"
+    ],
+    "Wulgurugaba": [
+        "Wulguru"
+    ],
+    "Wulgurukaba": [
+        "Wulguru"
     ],
     "Wumeng Nasu": [
         "Wumeng"
