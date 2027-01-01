@@ -65,7 +65,7 @@ def params_to_str(params, sort_params=False, inline_modifiers=True):
         if isinstance(k, int):
             pos_values.append((k,v))
         elif k[-1].isdigit():
-            m = re.match(r"([^\d]+)(\d+)$", k)
+            m = re.match(r"(.*[^\d])(\d+)$", k)
             if not m:
                 raise ValueError("unhandled pos modifier:", k)
 
